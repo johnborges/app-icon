@@ -5,8 +5,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/ionic-team/capacitor.git",
       "state" : {
-        "revision" : "16c4e08ff77c9dafdf31664b99cdd10210ca7b98",
-        "version" : "9.0.0-rc.0"
+        "revision" : "672f1aa2a7db28d2e337c9f503652dfd1e22da5a",
+        "version" : "9.0.0"
       }
     }
   ],
