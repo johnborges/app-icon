@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: [ main ]
   push:
-    branches: [ main, capacitor-9, capacitor-9-example, capacitor-9-ci-node24 ]
+    branches: [ main, capacitor-9, capacitor-9-example, capacitor-9-ci-node24, capacitor-9-combined ]
 
   workflow_dispatch:
 
