@@ -54,16 +54,32 @@ public class AppIconBase {
         int status = pm.getComponentEnabledSetting(componentName);
 
         if (status == PackageManager.COMPONENT_ENABLED_STATE_ENABLED || status == PackageManager.COMPONENT_ENABLED_STATE_DEFAULT) {
-            // The component is currently enabled
-            String name = componentName.getShortClassName();
-            if (Objects.equals(name, ".MainActivity")) {
+            // getShortClassName() only shortens a class under the application id.
+            // Strip the activity class package so a flavor applicationId still works.
+            String name = iconName(componentName.getClassName());
+            if (Objects.equals(name, "MainActivity")) {
                 return null;
             }
-            return name.substring(1);
+            return name;
         } else {
             // The component is currently disabled
             return null;
         }
+    }
+
+    private String iconName(String className) {
+        String classPrefix = this.classPackageName + ".";
+        if (!this.classPackageName.isEmpty() && className.startsWith(classPrefix)) {
+            return className.substring(classPrefix.length());
+        }
+        String appPrefix = this.packageName + ".";
+        if (className.startsWith(appPrefix)) {
+            return className.substring(appPrefix.length());
+        }
+        if (className.startsWith(".")) {
+            return className.substring(1);
+        }
+        return className;
     }
 
     public void change(String enableName, JSArray disableNames) {
