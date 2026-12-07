@@ -3,8 +3,7 @@ name: AI-66 emulator evidence
 on:
   push:
     branches:
-      - scratch/ai-66-before
-      - scratch/ai-66-after
+      - test/ai-89-harness
 
 permissions:
   contents: read
