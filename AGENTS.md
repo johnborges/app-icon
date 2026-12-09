@@ -89,7 +89,20 @@ Confirm `git status` is clean before committing.
 
 ## SwiftLint
 
-npm's `allowScripts` skips the `swiftlint` package postinstall, so the binary is missing after `npm ci`. Run lint on a cloud VM. The root `package.json` script is:
+npm's `allowScripts` doesn't cover the `swiftlint` postinstall, so after `npm ci` the binary is missing (no `node_modules/swiftlint/bin`) on any machine. Run lint on a cloud VM, not on `greybox-app-icon`.
+
+```bash
+npm install-scripts approve swiftlint
+npm ci
+```
+
+Or, in `node_modules/swiftlint`:
+
+```bash
+node postinstall.js
+```
+
+Then:
 
 ```bash
 npm run lint
