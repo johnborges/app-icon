@@ -37,7 +37,6 @@ This repository uses Dependabot for version update pull requests. Configuration 
 - Grouping: high-churn dependency families such as `@capacitor/*` are grouped to reduce pull request noise.
 - Merge policy: all Dependabot pull requests are reviewed and merged manually.
 
-
 ## Installation
 
 ```bash
